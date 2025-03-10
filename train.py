@@ -24,3 +24,4 @@ def finite(values):
         raise ValueError("Nonfinite result")
 
 
+TABLES = ["pixar_films", "box_office", "public_response", "academy", "genres", "pixar_people"]
