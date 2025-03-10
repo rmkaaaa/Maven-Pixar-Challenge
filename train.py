@@ -25,3 +25,12 @@ def finite(values):
 
 
 TABLES = ["pixar_films", "box_office", "public_response", "academy", "genres", "pixar_people"]
+
+
+def load(db):
+    schema = read("pixar_data_dictionary")
+    for name in TABLES:
+        df = read(name)
+        missing = set(schema.loc[schema.Table == name, "Field"]) - set(df)
+        if missing:
+            print(name, missing)
