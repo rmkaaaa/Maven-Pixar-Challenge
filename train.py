@@ -37,3 +37,9 @@ def load(db):
         if name in TABLES[:3]:
             unique(df.film)
         df.to_sql(name, db, index=False, if_exists="replace")
+
+
+def awards(db):
+    db.execute("""CREATE VIEW prizes AS
+        SELECT film, sum(status LIKE 'Won%') AS wins
+        FROM academy GROUP BY film""")
