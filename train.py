@@ -34,3 +34,6 @@ def load(db):
         missing = set(schema.loc[schema.Table == name, "Field"]) - set(df)
         if missing:
             print(name, missing)
+        if name in TABLES[:3]:
+            unique(df.film)
+        df.to_sql(name, db, index=False, if_exists="replace")
