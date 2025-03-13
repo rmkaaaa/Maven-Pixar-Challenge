@@ -43,3 +43,9 @@ def awards(db):
     db.execute("""CREATE VIEW prizes AS
         SELECT film, sum(status LIKE 'Won%') AS wins
         FROM academy GROUP BY film""")
+
+
+def genres(db):
+    db.execute("""CREATE VIEW tags AS
+        SELECT film, count(DISTINCT value) AS genre_count
+        FROM genres WHERE category='Genre' GROUP BY film""")
