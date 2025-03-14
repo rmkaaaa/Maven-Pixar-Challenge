@@ -49,3 +49,9 @@ def genres(db):
     db.execute("""CREATE VIEW tags AS
         SELECT film, count(DISTINCT value) AS genre_count
         FROM genres WHERE category='Genre' GROUP BY film""")
+
+
+def people(db):
+    db.execute("""CREATE VIEW credits AS
+        SELECT film, count(DISTINCT name) AS contributors
+        FROM pixar_people GROUP BY film""")
