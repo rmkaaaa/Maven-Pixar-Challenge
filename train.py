@@ -55,3 +55,20 @@ def people(db):
     db.execute("""CREATE VIEW credits AS
         SELECT film, count(DISTINCT name) AS contributors
         FROM pixar_people GROUP BY film""")
+
+
+def panel(db):
+    df = pd.read_sql_query("""
+        SELECT f.film, f.release_date, f.run_time, b.budget, b.box_office_worldwide AS gross,
+               r.rotten_tomatoes_score AS critics, r.imdb_score AS audience,
+               coalesce(p.wins, 0) AS wins, g.genre_count, c.contributors
+        FROM pixar_films f
+        LEFT JOIN box_office b USING(film)
+        LEFT JOIN public_response r USING(film)
+        LEFT JOIN prizes p USING(film)
+        LEFT JOIN tags g USING(film)
+        LEFT JOIN credits c USING(film)
+        ORDER BY f.release_date
+    """, db)
+    unique(df.film)
+    return df
