@@ -72,3 +72,8 @@ def panel(db):
     """, db)
     unique(df.film)
     return df
+
+
+def metrics(df):
+    x = df.copy()
+    x["multiple"] = x.gross / x.budget.where(x.budget > 0)
