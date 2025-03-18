@@ -79,3 +79,5 @@ def metrics(df):
     x["multiple"] = x.gross / x.budget.where(x.budget > 0)
     year = pd.to_datetime(x.release_date).dt.year
     x["period"] = np.select([year < 2020, year <= 2022], ["1995–2019", "2020–22"], "2023–24")
+    x["millions"] = x.gross / 1e6
+    return x
