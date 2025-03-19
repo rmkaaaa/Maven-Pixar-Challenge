@@ -87,3 +87,7 @@ def cohort(df):
     return df.groupby("period").agg(films=("film", "size"), known_budgets=("multiple", "count"),
                                     gross_m=("millions", "median"), multiple=("multiple", "median"),
                                     critics=("critics", "median"), audience=("audience", "median"))
+
+
+def association(df):
+    return df[["gross", "multiple", "critics", "audience", "wins"]].corr(method="spearman")
