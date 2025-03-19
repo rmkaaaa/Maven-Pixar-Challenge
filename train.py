@@ -81,3 +81,9 @@ def metrics(df):
     x["period"] = np.select([year < 2020, year <= 2022], ["1995–2019", "2020–22"], "2023–24")
     x["millions"] = x.gross / 1e6
     return x
+
+
+def cohort(df):
+    return df.groupby("period").agg(films=("film", "size"), known_budgets=("multiple", "count"),
+                                    gross_m=("millions", "median"), multiple=("multiple", "median"),
+                                    critics=("critics", "median"), audience=("audience", "median"))
