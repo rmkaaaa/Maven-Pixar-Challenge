@@ -91,3 +91,8 @@ def cohort(df):
 
 def association(df):
     return df[["gross", "multiple", "critics", "audience", "wins"]].corr(method="spearman")
+
+
+def sensitivity(df):
+    return pd.DataFrame({"all": association(df).gross,
+                         "outside_2020_22": association(df[df.period != "2020–22"]).gross})
