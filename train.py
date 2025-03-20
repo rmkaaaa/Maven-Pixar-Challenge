@@ -100,3 +100,10 @@ def sensitivity(df):
 
 def audit(df):
     return pd.DataFrame({"known": df.count(), "missing": df.isna().sum()})
+
+
+def plot(df):
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(9, 5), layout="constrained")
+    for (label, group), color in zip(df.groupby("period"), ["#24549a", "#cf572d", "#027765"]):
+        ax.scatter(group.audience, group.millions, label=label, color=color, s=60)
