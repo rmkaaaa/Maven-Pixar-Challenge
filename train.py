@@ -96,3 +96,7 @@ def association(df):
 def sensitivity(df):
     return pd.DataFrame({"all": association(df).gross,
                          "outside_2020_22": association(df[df.period != "2020–22"]).gross})
+
+
+def audit(df):
+    return pd.DataFrame({"known": df.count(), "missing": df.isna().sum()})
