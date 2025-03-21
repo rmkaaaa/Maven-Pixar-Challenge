@@ -110,3 +110,9 @@ def plot(df):
     for row in df.nlargest(3, "gross").itertuples():
         ax.annotate(row.film, (row.audience, row.millions), xytext=(-6, 6),
                     ha="right", textcoords="offset points")
+    ax.set(xlabel="IMDb score", ylabel="Worldwide gross (USD millions)", ylim=(-50, 1900))
+    ax.set_title("Pixar releases by audience rating and worldwide gross", loc="left")
+    ax.legend(frameon=False, loc="upper left")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.savefig("releases.png", dpi=115)
+    plt.close(fig)
