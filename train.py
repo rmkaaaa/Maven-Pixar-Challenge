@@ -116,3 +116,12 @@ def plot(df):
     ax.spines[["top", "right"]].set_visible(False)
     fig.savefig("releases.png", dpi=115)
     plt.close(fig)
+
+
+def main():
+    with sqlite3.connect(":memory:") as db:
+        load(db)
+        awards(db)
+        genres(db)
+        people(db)
+        df = metrics(panel(db))
