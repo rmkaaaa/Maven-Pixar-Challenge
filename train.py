@@ -107,3 +107,6 @@ def plot(df):
     fig, ax = plt.subplots(figsize=(9, 5), layout="constrained")
     for (label, group), color in zip(df.groupby("period"), ["#24549a", "#cf572d", "#027765"]):
         ax.scatter(group.audience, group.millions, label=label, color=color, s=60)
+    for row in df.nlargest(3, "gross").itertuples():
+        ax.annotate(row.film, (row.audience, row.millions), xytext=(-6, 6),
+                    ha="right", textcoords="offset points")
