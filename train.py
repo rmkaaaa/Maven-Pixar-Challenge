@@ -130,3 +130,7 @@ def main():
     sensitivity(df).to_csv("scores.csv")
     print(cohort(df), sensitivity(df), df.nlargest(3, "gross").film.tolist())
     plot(df)
+
+
+if __name__ == "__main__":
+    main()
