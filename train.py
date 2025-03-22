@@ -125,3 +125,8 @@ def main():
         genres(db)
         people(db)
         df = metrics(panel(db))
+    cohort(df).to_csv("periods.csv")
+    audit(df).to_csv("coverage.csv")
+    sensitivity(df).to_csv("scores.csv")
+    print(cohort(df), sensitivity(df), df.nlargest(3, "gross").film.tolist())
+    plot(df)
