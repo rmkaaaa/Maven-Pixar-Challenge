@@ -1,0 +1,17 @@
+import unittest
+import train as t
+import numpy as np
+import pandas as pd
+
+s = pd.read_csv("scores.csv", index_col=0)
+with t.sqlite3.connect(":memory:") as db:
+    t.load(db)
+    t.awards(db)
+    t.genres(db)
+    t.people(db)
+    x = t.metrics(t.panel(db))
+
+
+class Checks(unittest.TestCase):
+    def test_scores(self):
+        self.assertFalse(s.isna().any().any())
