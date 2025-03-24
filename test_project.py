@@ -15,3 +15,6 @@ with t.sqlite3.connect(":memory:") as db:
 class Checks(unittest.TestCase):
     def test_scores(self):
         self.assertFalse(s.isna().any().any())
+
+    def test_catalog_size(self):
+        self.assertTrue(len(x)==28)
