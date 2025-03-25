@@ -21,3 +21,6 @@ class Checks(unittest.TestCase):
 
     def test_film_uniqueness(self):
         self.assertTrue(x.film.is_unique)
+
+    def test_missing_budget_count(self):
+        self.assertTrue(x.multiple.isna().sum()==1)
