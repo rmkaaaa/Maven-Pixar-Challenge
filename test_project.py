@@ -18,3 +18,6 @@ class Checks(unittest.TestCase):
 
     def test_catalog_size(self):
         self.assertTrue(len(x)==28)
+
+    def test_film_uniqueness(self):
+        self.assertTrue(x.film.is_unique)
