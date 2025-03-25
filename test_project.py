@@ -24,3 +24,6 @@ class Checks(unittest.TestCase):
 
     def test_missing_budget_count(self):
         self.assertTrue(x.multiple.isna().sum()==1)
+
+    def test_positive_gross(self):
+        self.assertTrue(x.gross.gt(0).all())
