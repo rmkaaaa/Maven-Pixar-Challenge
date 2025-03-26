@@ -30,3 +30,6 @@ class Checks(unittest.TestCase):
 
     def test_cohort_totals(self):
         self.assertTrue(t.cohort(x).films.sum()==28)
+
+    def test_self_correlation(self):
+        self.assertTrue(np.allclose(s.loc["gross"],1))
