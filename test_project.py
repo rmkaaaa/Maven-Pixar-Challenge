@@ -27,3 +27,6 @@ class Checks(unittest.TestCase):
 
     def test_positive_gross(self):
         self.assertTrue(x.gross.gt(0).all())
+
+    def test_cohort_totals(self):
+        self.assertTrue(t.cohort(x).films.sum()==28)
