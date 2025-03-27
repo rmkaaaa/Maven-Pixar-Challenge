@@ -33,3 +33,6 @@ class Checks(unittest.TestCase):
 
     def test_self_correlation(self):
         self.assertTrue(np.allclose(s.loc["gross"],1))
+
+    def test_correlation_range(self):
+        self.assertTrue((s.abs()<=1).all().all())
